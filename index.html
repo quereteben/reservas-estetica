@@ -1,47 +1,207 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quérete Ben · Centro de Estética</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-    .hero { background: #faf7f5; padding: 2rem; border-radius: 14px; margin-bottom: 1.5rem; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .btn { display: inline-block; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 0.7rem 1rem; border-radius: 8px; margin-top: 1rem; font-weight: 600; }
-    .meta { color: #555; font-size: 0.9rem; }
-  </style>
-</head>
 <body>
+
   <section class="hero">
     <h1>Quérete Ben · Estética</h1>
     <p class="meta">Reserva tu cita online en segundos. Confirmación inmediata.</p>
     <a class="btn" href="#servicios">Ver tratamientos</a>
   </section>
 
+  <!-- MENÚ DE CATEGORÍAS (Para navegar rápido) -->
+  <div class="categorias-nav" style="display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px;">
+    <a href="#asesoramiento" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Asesoramiento</a>
+    <a href="#laser-chica" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Láser Chica</a>
+    <a href="#laser-chico" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Láser Chico</a>
+    <a href="#masajes" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Masajes</a>
+    <a href="#faciales" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Faciales</a>
+    <a href="#corporales" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Corporales</a>
+    <a href="#bonos" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Bonos</a>
+  </div>
+
   <section id="servicios" class="grid">
+
+    <!-- ASESORAMIENTO -->
+    <h2 id="asesoramiento" style="grid-column: 1 / -1; margin-top: 1.5rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Asesoramiento</h2>
+    
     <article class="card">
       <div>
-        <h3>Higiene facial profunda</h3>
-        <p class="meta">60 min · 55 €</p>
-        <p>Limpieza, extracción suave e hidratación.</p>
+        <h3>Diagnóstico corporal</h3>
+        <p class="meta">15 min · Gratis (Evaluación)</p>
+        <p>Evaluación personalizada de la piel y contorno corporal para recomendarte tratamientos ideales.</p>
       </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank" rel="noopener">Reservar</a>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
     </article>
 
     <article class="card">
       <div>
-        <h3>Diseño y laminado de cejas</h3>
-        <p class="meta">40 min · 35 €</p>
-        <p>Incluye visagismo y nutrición.</p>
+        <h3>Diagnóstico facial</h3>
+        <p class="meta">15 min · Gratis (Evaluación)</p>
+        <p>Análisis del estado de tu piel para determinar tipo de cutis y diseñar un tratamiento a medida.</p>
       </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank" rel="noopener">Reservar</a>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
     </article>
+
+    <!-- DEPILACIÓN LÁSER SHR CHICA -->
+    <h2 id="laser-chica" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Depilación Láser SHR Chica</h2>
+    
+    <article class="card">
+      <div>
+        <h3>Cuerpo completo (Chica)</h3>
+        <p class="meta">1h 30 min · 200 €</p>
+        <p>Sesión integral con láser SHR en las principales zonas para depilación progresiva y duradera.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Axilas</h3>
+        <p class="meta">15 min · 15 €</p>
+        <p>Eliminación rápida, eficaz e indolora del vello en axilas con tecnología láser SHR.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Ingles</h3>
+        <p class="meta">15 min · 25 €</p>
+        <p>Eliminación rápida, eficaz e indolora del vello en las ingles con láser SHR.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Piernas completas</h3>
+        <p class="meta">30 min · 40 €</p>
+        <p>Depilación eficaz y prácticamente indolora en piernas completas con láser SHR.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <!-- DEPILACIÓN LÁSER SHR CHICO -->
+    <h2 id="laser-chico" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Depilación Láser SHR Chico</h2>
+
+    <article class="card">
+      <div>
+        <h3>Cuerpo completo (Chico)</h3>
+        <p class="meta">1h 30 min · 200 €</p>
+        <p>Sesión integral progresiva y cómoda que cubre las principales zonas masculinas.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Pecho + Abdomen</h3>
+        <p class="meta">30 min · 35 €</p>
+        <p>Eliminación eficaz y cómoda en zona de pecho y abdomen con tecnología SHR.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Espalda + Lumbar</h3>
+        <p class="meta">30 min · 35 €</p>
+        <p>Eliminación del vello en espalda completa y zona lumbar con láser SHR.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <!-- MASAJES -->
+    <h2 id="masajes" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Masajes</h2>
+
+    <article class="card">
+      <div>
+        <h3>Masaje relajante / estético</h3>
+        <p class="meta">30 min · 28 €</p>
+        <p>Alivia el estrés, molestias musculares y mejora el bienestar general con aceites esenciales.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Masaje reductor frío/calor + Presoterapia</h3>
+        <p class="meta">60 min · 42 €</p>
+        <p>Tratamiento Innovative con Eberlin y presoterapia para drenar, reducir celulitis y grasa localizada.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <!-- TRATAMIENTOS FACIALES -->
+    <h2 id="faciales" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Tratamientos Faciales</h2>
+
+    <article class="card">
+      <div>
+        <h3>Higiene facial premium personalizada</h3>
+        <p class="meta">75 min · 39 €</p>
+        <p>Limpieza profunda adaptada a tu piel con activos para hidratar, calmar, purificar y dar luminosidad.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Dermapen</h3>
+        <p class="meta">60 min · 39 €</p>
+        <p>Microneedling que estimula colágeno, combate arrugas, manchas, poros dilatados y flacidez.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Diatermia Indiba Facial</h3>
+        <p class="meta">45 min · 33 €</p>
+        <p>Radiofrecuencia Indiba que revitaliza las células para efecto lifting, firmeza y luminosidad inmediata.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <!-- TERAPIAS CORPORALES -->
+    <h2 id="corporales" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Terapias Corporales</h2>
+
+    <article class="card">
+      <div>
+        <h3>Maderoterapia corporal</h3>
+        <p class="meta">60 min · 39 €</p>
+        <p>Terapia natural con instrumentos de madera para reducir grasa, celulitis y tonificar la piel.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Presoterapia premium</h3>
+        <p class="meta">30 min · 14 €</p>
+        <p>Drenaje linfático mecánico para estimular circulación, eliminar líquidos y aliviar pesadez.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h3>Cavitación + Presoterapia</h3>
+        <p class="meta">60 min · 32 €</p>
+        <p>Ultrasonidos para romper grasa localizada combinado con drenaje de presoterapia.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
+    </article>
+
+    <!-- BONOS -->
+    <h2 id="bonos" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Bonos y Packs</h2>
+
+    <article class="card">
+      <div>
+        <h3>Bonos de varias sesiones</h3>
+        <p class="meta">Consultar precio en centro</p>
+        <p>Packs ahorro para láser, maderoterapia, cavitación o presoterapia. Más sesiones a menor precio.</p>
+      </div>
+      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Consultar</a>
+    </article>
+
   </section>
 
-  <footer class="meta" style="margin-top: 2rem;">
-    <p>Cancelaciones con al menos 24 h de antelación · Contacto: quereteben.estetica@gmail.com</p>
-  </footer>
 </body>
-</html>

@@ -5,219 +5,906 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quérete Ben · Centro de Estética</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
-    .hero { background: #faf7f5; padding: 2rem; border-radius: 14px; margin-bottom: 1.5rem; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .card { border: 1px solid #e5e5e5; border-radius: 12px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-    .btn { display: inline-block; text-align: center; background: #111; color: #fff; text-decoration: none; padding: 0.7rem 1rem; border-radius: 10px; }
-    .meta { color: #555; font-size: 0.9rem; }
+    :root {
+      --bg: #ffffff;
+      --surface: #faf7f5;
+      --border: #e5e5e5;
+      --text: #18181b;
+      --muted: #555555;
+      --accent: #18181b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 5rem;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+    }
+    .nav-cats {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.25rem 0 0.75rem;
+      margin-bottom: 1.25rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-cats a {
+      flex-shrink: 0;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.92rem;
+    }
+    .cat-title {
+      margin: 2rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.35rem;
+      scroll-margin-top: 1rem;
+    }
+    .cat-note {
+      margin: -0.35rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      background: #fff;
+    }
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.08rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.65rem;
+    }
+    .desc {
+      margin: 0 0 1rem;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
+  <main class="wrap" id="servicios">
+    <section class="hero">
+      <h1>Quérete Ben · Estética</h1>
+      <p>Reserva tu cita online en segundos. Confirmación inmediata.</p>
+      <a class="btn" href="#asesoramiento">Ver tratamientos</a>
+    </section>
 
-  <section class="hero">
-    <h1>Quérete Ben · Estética</h1>
-    <p class="meta">Reserva tu cita online en segundos. Confirmación inmediata.</p>
-    <a class="btn" href="#servicios">Ver tratamientos</a>
-  </section>
-
-  <!-- MENÚ DE CATEGORÍAS (Para navegar rápido) -->
-  <div class="categorias-nav" style="display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px;">
-    <a href="#asesoramiento" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Asesoramiento</a>
-    <a href="#laser-chica" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Láser Chica</a>
-    <a href="#laser-chico" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Láser Chico</a>
-    <a href="#masajes" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Masajes</a>
-    <a href="#faciales" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Faciales</a>
-    <a href="#corporales" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Corporales</a>
-    <a href="#bonos" class="btn" style="background: #faf7f5; color: #111; font-size: 0.85rem;">Bonos</a>
-  </div>
-
-  <section id="servicios" class="grid">
+    <nav class="nav-cats" aria-label="Categorías">
+      <a href="#asesoramiento">Asesoramiento</a>
+      <a href="#laser-chica">Láser SHR Chica</a>
+      <a href="#laser-chico">Láser SHR Chico</a>
+      <a href="#masajes">Masajes</a>
+      <a href="#faciales">Faciales</a>
+      <a href="#corporales-paquetes">Corporales (Paquetes)</a>
+      <a href="#terapias-corporales">Terapias corporales</a>
+      <a href="#bonos">Bonos</a>
+    </nav>
 
     <!-- ASESORAMIENTO -->
-    <h2 id="asesoramiento" style="grid-column: 1 / -1; margin-top: 1.5rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Asesoramiento</h2>
-    
-    <article class="card">
-      <div>
-        <h3>Diagnóstico corporal</h3>
-        <p class="meta">15 min · Gratis (Evaluación)</p>
-        <p>Evaluación personalizada de la piel y contorno corporal para recomendarte tratamientos ideales.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <h2 class="cat-title" id="asesoramiento">Asesoramiento</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Diagnóstico corporal</h3>
+          <div class="meta">15 min · Evaluación</div>
+          <p class="desc">Evaluación personalizada de la piel y el contorno corporal para identificar tus necesidades y recomendarte los tratamientos más efectivos.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Diagnóstico facial</h3>
+          <div class="meta">15 min · Evaluación</div>
+          <p class="desc">Análisis del estado de tu piel para determinar tu tipo de cutis, posibles alteraciones y diseñar una rutina o tratamiento facial a medida.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
-    <article class="card">
-      <div>
-        <h3>Diagnóstico facial</h3>
-        <p class="meta">15 min · Gratis (Evaluación)</p>
-        <p>Análisis del estado de tu piel para determinar tipo de cutis y diseñar un tratamiento a medida.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <!-- LÁSER SHR CHICA -->
+    <h2 class="cat-title" id="laser-chica">Depilación láser SHR Chica</h2>
+    <p class="cat-note">Eliminación rápida, eficaz y prácticamente indolora del vello en la zona seleccionada con tecnología láser SHR, sin dañar la piel.</p>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Cuerpo completo</h3>
+          <div class="meta">1h 30 min · 200 €</div>
+          <p class="desc">Sesión integral con láser SHR que cubre las principales zonas del cuerpo para lograr una depilación progresiva, cómoda y duradera en una sola cita.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Areolas</h3>
+          <div class="meta">15 min · 10 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las areolas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Axilas</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las axilas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Brazos completos</h3>
+          <div class="meta">30 min · 40 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en brazos completos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Cuello</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el cuello con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Entrecejo</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el entrecejo con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Facial completo</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en todo el rostro con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Glúteos</h3>
+          <div class="meta">15 min · 30 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en los glúteos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Ingles</h3>
+          <div class="meta">15 min · 25 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las ingles con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Labio</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el labio superior con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Línea alba</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la línea alba con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Lumbar</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la zona lumbar con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Manos</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las manos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Medias piernas</h3>
+          <div class="meta">20 min · 30 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en medias piernas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Medios brazos</h3>
+          <div class="meta">30 min · 30 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en medios brazos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Mentón</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el mentón con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Patillas</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las patillas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Perianal</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la zona perianal con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Piernas completas</h3>
+          <div class="meta">30 min · 40 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en piernas completas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Pies</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en los pies con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Rodillas</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las rodillas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
-    <!-- DEPILACIÓN LÁSER SHR CHICA -->
-    <h2 id="laser-chica" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Depilación Láser SHR Chica</h2>
-    
-    <article class="card">
-      <div>
-        <h3>Cuerpo completo (Chica)</h3>
-        <p class="meta">1h 30 min · 200 €</p>
-        <p>Sesión integral con láser SHR en las principales zonas para depilación progresiva y duradera.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Axilas</h3>
-        <p class="meta">15 min · 15 €</p>
-        <p>Eliminación rápida, eficaz e indolora del vello en axilas con tecnología láser SHR.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Ingles</h3>
-        <p class="meta">15 min · 25 €</p>
-        <p>Eliminación rápida, eficaz e indolora del vello en las ingles con láser SHR.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Piernas completas</h3>
-        <p class="meta">30 min · 40 €</p>
-        <p>Depilación eficaz y prácticamente indolora en piernas completas con láser SHR.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <!-- DEPILACIÓN LÁSER SHR CHICO -->
-    <h2 id="laser-chico" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Depilación Láser SHR Chico</h2>
-
-    <article class="card">
-      <div>
-        <h3>Cuerpo completo (Chico)</h3>
-        <p class="meta">1h 30 min · 200 €</p>
-        <p>Sesión integral progresiva y cómoda que cubre las principales zonas masculinas.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Pecho + Abdomen</h3>
-        <p class="meta">30 min · 35 €</p>
-        <p>Eliminación eficaz y cómoda en zona de pecho y abdomen con tecnología SHR.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Espalda + Lumbar</h3>
-        <p class="meta">30 min · 35 €</p>
-        <p>Eliminación del vello en espalda completa y zona lumbar con láser SHR.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <!-- LÁSER SHR CHICO -->
+    <h2 class="cat-title" id="laser-chico">Depilación láser SHR Chico</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Cuerpo completo</h3>
+          <div class="meta">1h 30 min · 200 €</div>
+          <p class="desc">Sesión integral con láser SHR que cubre las principales zonas del cuerpo para lograr una depilación progresiva, cómoda y duradera en una sola cita.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Abdomen</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el abdomen con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Axilas</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las axilas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Brazos completos</h3>
+          <div class="meta">30 min · 50 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en brazos completos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Cuello</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el cuello con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Entrecejo</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el entrecejo con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Espalda</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la espalda con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Espalda + lumbar</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en espalda y zona lumbar con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Facial completo</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en todo el rostro con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Facial completo + cuello</h3>
+          <div class="meta">30 min · 50 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en rostro y cuello con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Glúteos</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en los glúteos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Hombros</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en los hombros con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Ingles</h3>
+          <div class="meta">15 min · 25 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las ingles con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Lumbar</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la zona lumbar con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Manos</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las manos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Medias piernas</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en medias piernas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Medios brazos</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en medios brazos con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Nuca</h3>
+          <div class="meta">15 min · 10 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la nuca con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Orejas</h3>
+          <div class="meta">15 min · 10 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las orejas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Pecho</h3>
+          <div class="meta">15 min · 20 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en el pecho con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Pecho + abdomen</h3>
+          <div class="meta">30 min · 35 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en pecho y abdomen con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Perianal</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en la zona perianal con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Piernas completas</h3>
+          <div class="meta">30 min · 50 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en piernas completas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Pies</h3>
+          <div class="meta">15 min · 8 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en los pies con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Recortar facial</h3>
+          <div class="meta">20 min · 25 €</div>
+          <p class="desc">Perfilado y definición precisa de la línea de la barba y/o el vello facial mediante láser SHR para un acabado limpio y duradero.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Rodillas</h3>
+          <div class="meta">15 min · 15 €</div>
+          <p class="desc">Eliminación rápida, eficaz y prácticamente indolora del vello en las rodillas con láser SHR, sin dañar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
     <!-- MASAJES -->
-    <h2 id="masajes" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Masajes</h2>
-
-    <article class="card">
-      <div>
-        <h3>Masaje relajante / estético</h3>
-        <p class="meta">30 min · 28 €</p>
-        <p>Alivia el estrés, molestias musculares y mejora el bienestar general con aceites esenciales.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Masaje reductor frío/calor + Presoterapia</h3>
-        <p class="meta">60 min · 42 €</p>
-        <p>Tratamiento Innovative con Eberlin y presoterapia para drenar, reducir celulitis y grasa localizada.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <h2 class="cat-title" id="masajes">Masajes</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Masaje</h3>
+          <div class="meta">30 min · 28 €</div>
+          <p class="desc">Masaje estético o relajante con aceites o cremas para aliviar el estrés y las molestias musculares, mejorar la circulación y promover el bienestar general (adaptable a necesidades como descontracturante, anticelulítico o digestivo).</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Masaje</h3>
+          <div class="meta">45 min · 39 €</div>
+          <p class="desc">Sesión ampliada de masaje estético o relajante para aliviar tensiones musculares, reducir el estrés, activar la circulación y mejorar el bienestar general.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Masaje reductor efecto frío/calor</h3>
+          <div class="meta">30 min · 33 €</div>
+          <p class="desc">Tratamiento reductor Innovative con productos Eberlin y contraste térmico (frío/calor). Combina exfoliación, crema quemagrasas (cafeína y té verde) y gel reafirmante para movilizar grasa localizada, reducir celulitis y mejorar el drenaje y la firmeza.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Masaje reductor efecto frío/calor + presoterapia</h3>
+          <div class="meta">60 min · 42 €</div>
+          <p class="desc">Combina el tratamiento reductor Innovative (exfoliación, crema con cafeína y té verde y gel reafirmante) con una sesión de presoterapia para potenciar la circulación, el drenaje linfático y la eliminación de líquidos, grasa y celulitis.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
     <!-- TRATAMIENTOS FACIALES -->
-    <h2 id="faciales" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Tratamientos Faciales</h2>
+    <h2 class="cat-title" id="faciales">Tratamientos faciales</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Dermapen</h3>
+          <div class="meta">60 min · 39 €</div>
+          <p class="desc">Tratamiento cosmético con microagujas que abre microcanales para mejorar la absorción de activos y estimular el colágeno y la elastina. Combate arrugas, flacidez, manchas, acné y poros dilatados, aportando luminosidad.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Dermapen con exosomas</h3>
+          <div class="meta">60 min · 59 €</div>
+          <p class="desc">Regeneración celular avanzada que combina el microneedling de Dermapen con exosomas para rejuvenecer la piel en profundidad, unificar el tono y devolver luminosidad.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Dermapen facial + cuello</h3>
+          <div class="meta">75 min · 59 €</div>
+          <p class="desc">Inducción de colágeno con microagujas en rostro y cuello para rejuvenecer, tensar, reducir arrugas y mejorar la textura de la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Dermapen cuello</h3>
+          <div class="meta">20 min · 30 €</div>
+          <p class="desc">Inducción de colágeno con microagujas específica para la zona del cuello, enfocada en reafirmar, hidratar y suavizar líneas de expresión.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Dermapen cuello + escote</h3>
+          <div class="meta">75 min · 59 €</div>
+          <p class="desc">Inducción de colágeno con microagujas en cuello y escote para rejuvenecer, unificar el tono y mejorar la elasticidad de la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Diatermia Indiba cuello</h3>
+          <div class="meta">30 min · 30 €</div>
+          <p class="desc">Radiofrecuencia capacitiva y resistiva Indiba aplicada en el cuello para reafirmar el tejido, mejorar la elasticidad y reducir la flacidez.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Diatermia Indiba facial</h3>
+          <div class="meta">45 min · 33 €</div>
+          <p class="desc">Radiofrecuencia Indiba que revitaliza las células desde el interior para lograr un efecto lifting, reducir flacidez y papada, y aportar luminosidad inmediata.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Diatermia Indiba facial + cuello</h3>
+          <div class="meta">55 min · 59 €</div>
+          <p class="desc">Sesión completa de radiofrecuencia Indiba en rostro y cuello para reafirmar, revitalizar el tejido y suavizar signos de envejecimiento.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Higiene facial básica</h3>
+          <div class="meta">60 min · 28 €</div>
+          <p class="desc">Limpieza, exfoliación y tonificación profunda para eliminar impurezas y células muertas, mejorar la circulación, reducir poros y dejar la piel limpia e hidratada.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Higiene facial premium personalizada</h3>
+          <div class="meta">75 min · 39 €</div>
+          <p class="desc">Limpieza profunda adaptada a tu tipo de piel con principios activos específicos para hidratar, calmar o purificar, prevenir acné y manchas y aportar luminosidad.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Higiene facial premium con diatermia Indiba</h3>
+          <div class="meta">90 min · 50 €</div>
+          <p class="desc">Limpieza facial profunda personalizada combinada con energía Indiba para oxigenar el tejido, estimular el colágeno y potenciar la firmeza y el brillo del rostro.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Higiene facial personalizada con masaje</h3>
+          <div class="meta">75 min · 50 €</div>
+          <p class="desc">Limpieza profunda con principios activos a medida acompañada de un masaje facial relajante y reafirmante para mejorar la microcirculación y relajar la musculatura.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Higiene facial personalizada con máscara LED</h3>
+          <div class="meta">90 min · 44 €</div>
+          <p class="desc">Limpieza profunda personalizada completada con fototerapia LED para calmar la piel, tratar imperfecciones, acné o manchas y estimular la regeneración celular.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Maderoterapia facial</h3>
+          <div class="meta">45 min · 39 €</div>
+          <p class="desc">Técnica no invasiva con instrumentos de madera para masajear y estimular el rostro. Mejora la circulación, drena, relaja los músculos, suaviza líneas de expresión y estimula el colágeno.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Máscara LED</h3>
+          <div class="meta">30 min · 22 €</div>
+          <p class="desc">Terapia no invasiva con luces LED de diferentes colores adaptadas a cada necesidad (acné, grasa, manchas, inflamación, colágeno para arrugas o circulación) para reafirmar y regenerar la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Radiofrecuencia facial</h3>
+          <div class="meta">30 min · 33 €</div>
+          <p class="desc">Transforma energía en calor interno para estimular el colágeno y la elastina, tensar la piel, atenuar arrugas y combatir la flacidez facial.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>BB Glow</h3>
+          <div class="meta">75 min · 54 €</div>
+          <p class="desc">Tratamiento de hidratación profunda y unificación del tono que aporta un efecto «buena cara» y luminosidad duradera, difuminando manchas y pequeñas imperfecciones.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
-    <article class="card">
-      <div>
-        <h3>Higiene facial premium personalizada</h3>
-        <p class="meta">75 min · 39 €</p>
-        <p>Limpieza profunda adaptada a tu piel con activos para hidratar, calmar, purificar y dar luminosidad.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Dermapen</h3>
-        <p class="meta">60 min · 39 €</p>
-        <p>Microneedling que estimula colágeno, combate arrugas, manchas, poros dilatados y flacidez.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Diatermia Indiba Facial</h3>
-        <p class="meta">45 min · 33 €</p>
-        <p>Radiofrecuencia Indiba que revitaliza las células para efecto lifting, firmeza y luminosidad inmediata.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <!-- TRATAMIENTOS CORPORALES (PAQUETES) -->
+    <h2 class="cat-title" id="corporales-paquetes">Tratamientos corporales (Paquetes)</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Saco sauna + presoterapia premium</h3>
+          <div class="meta">75 min · 48 €</div>
+          <p class="desc">Combina termoterapia con principios activos y calor de sauna (para activar la circulación y eliminar toxinas y líquidos) con presoterapia para potenciar el drenaje linfático y la tonificación.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Cavitación + presoterapia</h3>
+          <div class="meta">60 min · 32 €</div>
+          <p class="desc">Combina ultrasonidos de baja frecuencia para romper la grasa localizada con drenaje linfático mecánico para facilitar su eliminación natural y reducir volumen.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Cavitación + lipoláser + presoterapia</h3>
+          <div class="meta">90 min · 54 €</div>
+          <p class="desc">Protocolo reductor intensivo que combina cavitación y lipoláser para atacar la grasa localizada en dos frentes, finalizando con presoterapia para drenar y moldear la figura.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Lipoláser + presoterapia</h3>
+          <div class="meta">60 min · 32 €</div>
+          <p class="desc">Disuelve la grasa localizada de forma no quirúrgica mediante luz láser de baja energía, complementado con presoterapia para drenar líquidos y toxinas.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Vendas frías + presoterapia</h3>
+          <div class="meta">60 min · 30 €</div>
+          <p class="desc">Tratamiento anticelulítico y descongestivo que combina vendajes fríos (para activar la circulación y tensar la piel) con presoterapia para drenar líquidos retenidos e inflamación.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
     <!-- TERAPIAS CORPORALES -->
-    <h2 id="corporales" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Terapias Corporales</h2>
-
-    <article class="card">
-      <div>
-        <h3>Maderoterapia corporal</h3>
-        <p class="meta">60 min · 39 €</p>
-        <p>Terapia natural con instrumentos de madera para reducir grasa, celulitis y tonificar la piel.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Presoterapia premium</h3>
-        <p class="meta">30 min · 14 €</p>
-        <p>Drenaje linfático mecánico para estimular circulación, eliminar líquidos y aliviar pesadez.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
-
-    <article class="card">
-      <div>
-        <h3>Cavitación + Presoterapia</h3>
-        <p class="meta">60 min · 32 €</p>
-        <p>Ultrasonidos para romper grasa localizada combinado con drenaje de presoterapia.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Reservar</a>
-    </article>
+    <h2 class="cat-title" id="terapias-corporales">Terapias corporales</h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <h3>Cavitación</h3>
+          <div class="meta">30 min · 22 €</div>
+          <p class="desc">Técnica no invasiva con ondas ultrasónicas de baja frecuencia que rompe las células de grasa localizada (especialmente eficaz en el abdomen), ayudando a reducir contorno y talla sin cirugía.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Cavitación + presoterapia premium</h3>
+          <div class="meta">60 min · 36 €</div>
+          <p class="desc">Sesión de cavitación reductora acompañada de presoterapia premium para optimizar la eliminación de grasa y líquidos retenidos.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Dermapen corporal</h3>
+          <div class="meta">60 min · 45 €</div>
+          <p class="desc">Microneedling corporal indicado para estimular el colágeno y mejorar la apariencia de estrías, cicatrices, flacidez y textura irregular de la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Diatermia Indiba</h3>
+          <div class="meta">45 min · 33 €</div>
+          <p class="desc">Radiofrecuencia capacitiva y resistiva no invasiva que reafirma la piel (brazos, glúteos, abdomen), alisa la celulitis, reduce la grasa localizada y mejora el contorno corporal.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Lipoláser</h3>
+          <div class="meta">30 min · 22 €</div>
+          <p class="desc">Tratamiento no quirúrgico que aplica luz láser de baja energía sobre el tejido adiposo para disolver la grasa localizada (abdomen, muslos, glúteos, brazos) y favorecer su eliminación natural.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Maderoterapia</h3>
+          <div class="meta">60 min · 39 €</div>
+          <p class="desc">Terapia manual natural e indolora con instrumentos de madera y aceites esenciales para reducir grasa acumulada, contorno y piel de naranja, activando la circulación y tonificando la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Peeling e hidratación corporal</h3>
+          <div class="meta">45 min · 44 €</div>
+          <p class="desc">Exfoliación corporal que elimina células muertas e impurezas para renovar la piel y mejorar textura, manchas o marcas, seguida de una hidratación profunda (con masaje y ducha de hidromasaje según protocolo).</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Presoterapia premium</h3>
+          <div class="meta">30 min · 14 €</div>
+          <p class="desc">Drenaje linfático no invasivo mediante presiones de aire cambiantes para estimular la circulación, eliminar líquidos, reducir hinchazón y celulitis y aliviar tensiones.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Presoterapia premium piernas</h3>
+          <div class="meta">30 min · 14 €</div>
+          <p class="desc">Drenaje linfático con presiones de aire enfocado en las piernas para aliviar la pesadez, reducir la retención de líquidos, mejorar la circulación y tratar la celulitis.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Preso premium piernas y abdomen</h3>
+          <div class="meta">30 min · 24 €</div>
+          <p class="desc">Drenaje linfático con presiones de aire en piernas y abdomen para reducir inflamación y líquidos retenidos, activar la circulación y mejorar el aspecto de la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Radiofrecuencia corporal</h3>
+          <div class="meta">30 min · 33 €</div>
+          <p class="desc">Técnica no invasiva que transforma energía en calor interno para estimular colágeno y elastina, reducir celulitis y grasa localizada y mejorar la firmeza, textura y luminosidad.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Reafirmación de senos</h3>
+          <div class="meta">30 min · 33 €</div>
+          <p class="desc">Tratamiento no quirúrgico e indoloro con radiofrecuencia o diatermia que calienta tejidos profundos para estimular el colágeno, mejorar la elasticidad y ayudar a tensar y elevar el pecho.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Saco sauna</h3>
+          <div class="meta">40 min · 39 €</div>
+          <p class="desc">Termoterapia reductora y anticelulítica con principios activos (L-Carnitina, algas, hiedra) y calor de sauna para activar la circulación, eliminar líquidos y toxinas y tonificar el tejido.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Vendas frías</h3>
+          <div class="meta">30 min · 20 €</div>
+          <p class="desc">Técnica anticelulítica indolora con vendajes fríos (muslos, glúteos, abdomen) para drenar líquidos retenidos, reducir inflamación e hinchazón, activar la circulación y estimular colágeno.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+      <article class="card">
+        <div>
+          <h3>Vacumterapia</h3>
+          <div class="meta">30 min · 33 €</div>
+          <p class="desc">Combina la succión del vacío con radiofrecuencia para combatir la celulitis y la grasa rebelde, estimular el sistema linfático, aliviar la tensión muscular y mejorar la elasticidad de la piel.</p>
+        </div>
+        <a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a>
+      </article>
+    </div>
 
     <!-- BONOS -->
-    <h2 id="bonos" style="grid-column: 1 / -1; margin-top: 2rem; font-size: 1.4rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 5px;">Bonos y Packs</h2>
-
-    <article class="card">
-      <div>
-        <h3>Bonos de varias sesiones</h3>
-        <p class="meta">Consultar precio en centro</p>
-        <p>Packs ahorro para láser, maderoterapia, cavitación o presoterapia. Más sesiones a menor precio.</p>
-      </div>
-      <a class="btn" href="TU_ENLACE_DE_RESERVA" target="_blank">Consultar</a>
-    </article>
-
-  </section>
-
+    <h2 class="cat-title" id="bonos">Bonos</h2>
+    <p class="cat-note">Pack de varias sesiones a precio reducido para conseguir resultados más visibles y duraderos con el tratamiento seleccionado. Consulta condiciones y número de sesiones en el centro.</p>
+    <div class="grid">
+      <article class="card"><div><h3>Bono cavitación + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono chica láser</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono chico láser</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono de vendas frías + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono diatermia + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono diatermia facial + cuello</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono maderoterapia + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono masaje reductor frío y calor + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono saco sauna + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+      <article class="card"><div><h3>Bono vacumterapia + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="TU_ENLACE_DE_RESERVA">Reservar</a></article>
+    </div>
+  </main>
 </body>
 </html>

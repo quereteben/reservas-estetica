@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quérete Ben · Centro de Estética</title>
+  <link rel="icon" type="image/png" href="IMG_9660.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -32,7 +33,7 @@
       color: var(--text);
       padding-bottom: 6rem;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 1.25rem; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 1rem; }
 
     /* Portada */
     .hero {
@@ -41,7 +42,7 @@
       background: linear-gradient(160deg, #fffdf9 0%, var(--surface) 65%, #f2e7da 100%);
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 2.35rem 1.5rem;
+      padding: 2rem 1.25rem;
       margin-bottom: 1rem;
       text-align: center;
       box-shadow: 0 14px 36px rgba(46, 38, 33, 0.08);
@@ -56,23 +57,30 @@
       background: radial-gradient(circle, rgba(122, 79, 67, 0.14), transparent 70%);
       pointer-events: none;
     }
-    .logo-img {
+    .logo-frame {
       position: relative;
-      width: 148px;
-      height: 148px;
-      object-fit: cover;
+      width: 188px;
+      height: 188px;
       border-radius: 50%;
-      margin: 0 auto 0.9rem;
-      display: block;
+      overflow: hidden;
+      margin: 0 auto 1rem;
       border: 2px solid #d7c4b0;
-      box-shadow: 0 10px 24px rgba(46, 38, 33, 0.12);
+      background: #efe6dc;
+      box-shadow: 0 10px 24px rgba(46, 38, 33, 0.14);
+    }
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      display: block;
     }
     .hero .subtitle {
       margin: 0 0 0.65rem;
       font-family: 'Cormorant Garamond', Georgia, serif;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--muted);
     }
     .hero p {
@@ -101,7 +109,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(239, 230, 220, 0.92);
+      background: rgba(239, 230, 220, 0.95);
       backdrop-filter: blur(10px);
       padding: 0.7rem 0 0.45rem;
       margin-bottom: 1rem;
@@ -114,6 +122,7 @@
     }
     .search-input {
       flex: 1;
+      min-width: 0;
       padding: 0.75rem 1rem;
       border-radius: 14px;
       border: 1px solid var(--border);
@@ -137,6 +146,7 @@
       overflow-x: auto;
       padding-bottom: 0.35rem;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .nav-cats::-webkit-scrollbar { display: none; }
     .nav-cats a {
@@ -161,19 +171,20 @@
 
     /* Secciones con identidad cromática */
     .cat-section {
-      background: rgba(253, 251, 248, 0.72);
+      background: rgba(253, 251, 248, 0.78);
       border: 1px solid var(--cat-border);
       border-radius: 24px;
-      padding: 1.15rem 1.15rem 1.4rem;
-      margin-top: 1.65rem;
+      padding: 1.15rem;
+      margin-top: 1.5rem;
       box-shadow: 0 10px 26px rgba(46, 38, 33, 0.04);
-      scroll-margin-top: 7.8rem;
+      scroll-margin-top: 9.5rem;
     }
     .cat-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
       padding-bottom: 0.6rem;
       margin-bottom: 1rem;
       border-bottom: 2px solid var(--cat-border);
@@ -279,7 +290,6 @@
     }
     .btn:hover { filter: brightness(0.9); transform: translateY(-1px); }
 
-    /* Botón flotante para volver arriba */
     .top-btn {
       position: fixed;
       right: 1rem;
@@ -295,12 +305,19 @@
       font-weight: 600;
       box-shadow: 0 10px 24px rgba(46, 38, 33, 0.22);
     }
+
+    @media (max-width: 520px) {
+      .logo-frame { width: 164px; height: 164px; }
+      .cat-title { font-size: 1.55rem; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap" id="servicios">
     <section class="hero">
-      <img src="IMG_9660.png" alt="Quérete Ben · Centro de Estética" class="logo-img" />
+      <div class="logo-frame">
+        <img src="IMG_9660.png" alt="Quérete Ben · Centro de Estética" class="logo-img" />
+      </div>
       <div class="subtitle">Centro de Estética · Ourense</div>
       <p>Elige tu apartado, revisa duración y precio, y reserva tu cabina en segundos.</p>
       <a class="btn" href="#asesoramiento">Explorar tratamientos</a>

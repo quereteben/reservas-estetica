@@ -103,7 +103,7 @@
       z-index: 20;
       background: rgba(239, 230, 220, 0.95);
       backdrop-filter: blur(10px);
-      padding: 0.7rem 0 0.55rem;
+      padding: 0.7rem 0 0.45rem;
       margin-bottom: 1rem;
     }
     .search-row {
@@ -136,18 +136,15 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .nav-cats,
-    .filter-pills {
+    .nav-cats {
       display: flex;
       gap: 0.5rem;
       overflow-x: auto;
       padding-bottom: 0.35rem;
       scrollbar-width: none;
     }
-    .nav-cats::-webkit-scrollbar,
-    .filter-pills::-webkit-scrollbar { display: none; }
-    .nav-cats a,
-    .filter-pill {
+    .nav-cats::-webkit-scrollbar { display: none; }
+    .nav-cats a {
       flex-shrink: 0;
       white-space: nowrap;
       text-decoration: none;
@@ -155,28 +152,13 @@
       background: var(--pill-bg);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.48rem 0.92rem;
-      font-family: inherit;
-      font-size: 0.82rem;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
-    .filter-pills {
-      margin-top: 0.25rem;
-      align-items: center;
-    }
-    .filter-label {
-      flex-shrink: 0;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-right: 0.1rem;
-    }
     .nav-cats a:hover,
-    .nav-cats a.is-active,
-    .filter-pill:hover,
-    .filter-pill.is-active {
+    .nav-cats a.is-active {
       transform: translateY(-1px);
       background: var(--accent);
       border-color: var(--accent);
@@ -191,7 +173,7 @@
       padding: 1.15rem 1.15rem 1.4rem;
       margin-top: 1.65rem;
       box-shadow: 0 10px 26px rgba(46, 38, 33, 0.04);
-      scroll-margin-top: 11.4rem;
+      scroll-margin-top: 8.6rem;
     }
     .cat-head {
       display: flex;
@@ -431,23 +413,14 @@
         <a href="#terapias-corporales">Corporales</a>
         <a href="#bonos">Bonos</a>
       </nav>
-      <div class="filter-pills" role="group" aria-label="Filtrar por precio o duración">
-        <span class="filter-label">Filtrar:</span>
-        <button type="button" class="filter-pill is-active" data-filter="all">Todos</button>
-        <button type="button" class="filter-pill" data-filter="under-30">Hasta 30 €</button>
-        <button type="button" class="filter-pill" data-filter="31-50">31 € – 50 €</button>
-        <button type="button" class="filter-pill" data-filter="over-50">Más de 50 €</button>
-        <button type="button" class="filter-pill" data-filter="consult">Bonos / Consultar</button>
-        <button type="button" class="filter-pill" data-filter="short-time">≤ 30 min</button>
-      </div>
     </div>
 
     <!-- ASESORAMIENTO -->
     <section class="cat-section sec-asesoramiento" id="asesoramiento">
       <div class="cat-head"><h2 class="cat-title">Asesoramiento</h2><span class="cat-chip">Evaluación</span></div>
       <div class="grid">
-        <article class="card" data-price="consult" data-minutes="15"><div><h3>Diagnóstico corporal</h3><div class="meta">15 min · Evaluación</div><p class="desc">Evaluación personalizada de piel y contorno para recomendarte el mejor protocolo.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diagnostico-corporal" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="consult" data-minutes="15"><div><h3>Diagnóstico facial</h3><div class="meta">15 min · Evaluación</div><p class="desc">Análisis del estado del cutis para diseñar tu rutina o tratamiento facial.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diagnostico-facial" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diagnóstico corporal</h3><div class="meta">A consultar</div><p class="desc">Evaluación personalizada de piel y contorno para recomendarte el mejor protocolo.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diagnostico-corporal" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diagnóstico facial</h3><div class="meta">A consultar</div><p class="desc">Análisis del estado del cutis para diseñar tu rutina o tratamiento facial.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diagnostico-facial" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -455,10 +428,28 @@
     <section class="cat-section sec-laser-chica" id="laser-chica">
       <div class="cat-head"><h2 class="cat-title">Depilación láser SHR Chica</h2><span class="cat-chip">Láser</span></div>
       <div class="grid">
-        <article class="card" data-price="200" data-minutes="90"><div><h3>Cuerpo completo</h3><div class="meta">1h 30 min · 200 €</div><p class="desc">Sesión integral con láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/laser-cuerpo-completo-chica" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="15" data-minutes="15"><div><h3>Axilas</h3><div class="meta">15 min · 15 €</div><p class="desc">Depilación láser SHR en axilas.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-axilas-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="40" data-minutes="30"><div><h3>Piernas completas</h3><div class="meta">30 min · 40 €</div><p class="desc">Depilación láser SHR en piernas completas.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-piernas-completas-40" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="20" data-minutes="15"><div><h3>Facial completo</h3><div class="meta">15 min · 20 €</div><p class="desc">Depilación láser SHR facial completo.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-facial-completo-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cuerpo completo</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/laser-cuerpo-completo-chica" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Areolas</h3><div class="meta">10 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-areolas-10" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Axilas</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-axilas-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Brazos completos</h3><div class="meta">40 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-brazos-completos-40" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cuello</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-cuello-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Entrecejo</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-entrecejo-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Facial completo</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-facial-completo-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Facial + cuello</h3><div class="meta">50 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-facial-cuello-50" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Glúteos</h3><div class="meta">30 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-gluteos-30" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Ingles</h3><div class="meta">25 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-ingles-25" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Labio</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-labio-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Línea alba</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-linea-alba-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Lumbar</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-lumbar-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Manos</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-manos-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Medias piernas</h3><div class="meta">30 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-medias-piernas-30" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Medios brazos</h3><div class="meta">30 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-medios-brazos-30" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Mentón</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-menton-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Patillas</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-patillas-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Perianal</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-perianal-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Piernas completas</h3><div class="meta">40 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-piernas-completas-40" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Pies</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chica-pies-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Rodillas</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-rodillas-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -466,9 +457,31 @@
     <section class="cat-section sec-laser-chico" id="laser-chico">
       <div class="cat-head"><h2 class="cat-title">Depilación láser SHR Chico</h2><span class="cat-chip">Láser</span></div>
       <div class="grid">
-        <article class="card" data-price="200" data-minutes="90"><div><h3>Cuerpo completo</h3><div class="meta">1h 30 min · 200 €</div><p class="desc">Sesión integral con láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/laser-cuerpo-completo-chico-200" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="35" data-minutes="30"><div><h3>Espalda + lumbar</h3><div class="meta">30 min · 35 €</div><p class="desc">Depilación láser SHR en espalda y lumbar.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-espalda-lumbar" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="50" data-minutes="30"><div><h3>Facial completo + cuello</h3><div class="meta">30 min · 50 €</div><p class="desc">Depilación láser SHR en rostro y cuello.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-facial-cuello-50" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cuerpo completo</h3><div class="meta">200 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/laser-cuerpo-completo-chico-200" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Abdomen</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-abdomen-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Axilas</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-axilas-chico-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Brazos completos</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-brazos-completos" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cuello</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-cuello" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Entrecejo</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-entrecejo-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Espalda</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-espalda-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Espalda + lumbar</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-espalda-lumbar" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Facial completo</h3><div class="meta">35 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-facial-completo-35" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Facial completo + cuello</h3><div class="meta">50 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-facial-cuello-50" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Glúteos</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-gluteos" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Hombros</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-hombros-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Ingles</h3><div class="meta">A consultar</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-ingles" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Lumbar</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-lumbar-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Manos</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-manos-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Medias piernas</h3><div class="meta">35 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-medias-piernas-35" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Medios brazos</h3><div class="meta">35 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-medios-brazos-35" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Nuca</h3><div class="meta">10 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-nuca-10" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Orejas</h3><div class="meta">10 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-orejas-10" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Pecho</h3><div class="meta">20 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-pecho-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Pecho + abdomen</h3><div class="meta">35 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-pecho-abdomen-35" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Perianal</h3><div class="meta">15 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-perianal-15" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Piernas completas</h3><div class="meta">50 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-piernas-completas-50" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Pies</h3><div class="meta">8 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-pies-8" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Recortar facial</h3><div class="meta">25 €</div><p class="desc">Depilación láser SHR.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/depilacion-laser-chico-recortar-facial-25" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -476,9 +489,10 @@
     <section class="cat-section sec-masajes" id="masajes">
       <div class="cat-head"><h2 class="cat-title">Masajes</h2><span class="cat-chip">Bienestar</span></div>
       <div class="grid">
-        <article class="card" data-price="28" data-minutes="30"><div><h3>Masaje</h3><div class="meta">30 min · 28 €</div><p class="desc">Relajante o descontracturante.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-30-minutos-28" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="39" data-minutes="45"><div><h3>Masaje</h3><div class="meta">45 min · 39 €</div><p class="desc">Sesión ampliada para descargar tensiones.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-45-minutos-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="42" data-minutes="60"><div><h3>Reductor frío/calor + presoterapia</h3><div class="meta">60 min · 42 €</div><p class="desc">Contraste térmico Innovative más drenaje.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-reductor-innovative-presoterapia-42" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Masaje 30 minutos</h3><div class="meta">28 €</div><p class="desc">Relajante o descontracturante.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-30-minutos-28" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Masaje 45 minutos</h3><div class="meta">39 €</div><p class="desc">Sesión ampliada para descargar tensiones.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-45-minutos-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Masaje reductor Innovative</h3><div class="meta">33 €</div><p class="desc">Trabajo reductor en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masajes-reductor-innovative-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Reductor Innovative + presoterapia</h3><div class="meta">42 €</div><p class="desc">Contraste térmico más drenaje.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/masaje-reductor-innovative-presoterapia-42" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -486,9 +500,22 @@
     <section class="cat-section sec-faciales" id="faciales">
       <div class="cat-head"><h2 class="cat-title">Tratamientos faciales</h2><span class="cat-chip">Rostro</span></div>
       <div class="grid">
-        <article class="card" data-price="28" data-minutes="60"><div><h3>Higiene facial básica</h3><div class="meta">60 min · 28 €</div><p class="desc">Limpieza, exfoliación e hidratación.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-basica-28" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="59" data-minutes="60"><div><h3>Dermapen con exosomas</h3><div class="meta">60 min · 59 €</div><p class="desc">Regeneración celular y luminosidad.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-con-exosomas-59" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="33" data-minutes="45"><div><h3>Diatermia Indiba facial</h3><div class="meta">45 min · 33 €</div><p class="desc">Efecto lifting y revitalización.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diatermia-indiba-facial-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>BB Glow</h3><div class="meta">54 €</div><p class="desc">Luminosidad y unificación del tono.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-facial-bb-glow-54" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Dermapen con exosomas</h3><div class="meta">59 €</div><p class="desc">Regeneración celular y luminosidad.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-con-exosomas-59" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Dermapen cuello</h3><div class="meta">30 €</div><p class="desc">Tratamiento reafirmante en cuello.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-cuello-30" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Dermapen facial</h3><div class="meta">39 €</div><p class="desc">Estimulación facial en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-facial-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Dermapen facial + cuello</h3><div class="meta">59 €</div><p class="desc">Protocolo completo rostro y cuello.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-facial-cuello-59" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diatermia Indiba cuello</h3><div class="meta">20 €</div><p class="desc">Revitalización en zona del cuello.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diatermia-indiba-cuello-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diatermia Indiba facial</h3><div class="meta">33 €</div><p class="desc">Efecto lifting y revitalización.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diatermia-indiba-facial-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diatermia Indiba facial + cuello</h3><div class="meta">59 €</div><p class="desc">Sesión combinada rostro y cuello.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diatermia-indiba-facial-cuello-59" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Higiene facial básica</h3><div class="meta">28 €</div><p class="desc">Limpieza, exfoliación e hidratación.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-basica-28" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Higiene facial + diatermia</h3><div class="meta">A consultar</div><p class="desc">Limpieza profunda con diatermia.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-personalizada-con-diatermia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Higiene facial + máscara LED</h3><div class="meta">44 €</div><p class="desc">Higiene personalizada con fototerapia.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-personalizada-con-mascara-led-44" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Higiene facial + masaje</h3><div class="meta">50 €</div><p class="desc">Higiene personalizada con masaje.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-personalizada-con-masaje-50" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Higiene facial premium</h3><div class="meta">39 €</div><p class="desc">Limpieza facial personalizada.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/higiene-facial-personalizada-premium-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Maderoterapia facial</h3><div class="meta">39 €</div><p class="desc">Tonificación y drenaje facial.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/maderoterapia-facial-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Máscara LED</h3><div class="meta">22 €</div><p class="desc">Fototerapia facial en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/mascara-led-22" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Radiofrecuencia facial</h3><div class="meta">33 €</div><p class="desc">Firmeza y estimulación dérmica.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/radiofrecuencia-facial-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -496,8 +523,12 @@
     <section class="cat-section sec-corporales" id="corporales-paquetes">
       <div class="cat-head"><h2 class="cat-title">Tratamientos corporales (Paquetes)</h2><span class="cat-chip">Packs</span></div>
       <div class="grid">
-        <article class="card" data-price="54" data-minutes="90"><div><h3>Cavitación + lipoláser + presoterapia</h3><div class="meta">90 min · 54 €</div><p class="desc">Protocolo reductor intensivo.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-cavitacion-lipolaser-presoterapia-54" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="48" data-minutes="75"><div><h3>Saco sauna + presoterapia premium</h3><div class="meta">75 min · 48 €</div><p class="desc">Termoterapia y drenaje linfático.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/saco-sauna-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cavitación + lipoláser + presoterapia</h3><div class="meta">54 €</div><p class="desc">Protocolo reductor intensivo.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-cavitacion-lipolaser-presoterapia-54" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cavitación + presoterapia</h3><div class="meta">32 €</div><p class="desc">Sesión combinada corporal.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-cavitacion-presoterapia-32" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cavitación + presoterapia premium</h3><div class="meta">36 €</div><p class="desc">Cavitación con drenaje avanzado.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/cavitacion-presoterapia-premium-36" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Lipoláser + presoterapia</h3><div class="meta">32 €</div><p class="desc">Remodelación más presoterapia.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-lipolaser-presoterapia-32" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Saco sauna + presoterapia</h3><div class="meta">A consultar</div><p class="desc">Termoterapia y drenaje linfático.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/saco-sauna-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Vendas frías + presoterapia</h3><div class="meta">A consultar</div><p class="desc">Efecto frío más drenaje.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-vendas-frias-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -505,9 +536,18 @@
     <section class="cat-section sec-terapias" id="terapias-corporales">
       <div class="cat-head"><h2 class="cat-title">Terapias corporales</h2><span class="cat-chip">Cabina</span></div>
       <div class="grid">
-        <article class="card" data-price="44" data-minutes="45"><div><h3>Peeling e hidratación corporal</h3><div class="meta">45 min · 44 €</div><p class="desc">Renovación e hidratación profunda.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/peeling-e-hidratacion-corporal-44" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="14" data-minutes="30"><div><h3>Presoterapia premium</h3><div class="meta">30 min · 14 €</div><p class="desc">Drenaje linfático y alivio de piernas.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/presoterapia-premium-14" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="39" data-minutes="60"><div><h3>Maderoterapia</h3><div class="meta">60 min · 39 €</div><p class="desc">Modelado y tonificación natural.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/maderoterapia-corporal-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Cavitación</h3><div class="meta">22 €</div><p class="desc">Sesión corporal en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/cavitacion-22" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Dermapen corporal</h3><div class="meta">45 €</div><p class="desc">Renovación cutánea corporal.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/dermapen-corporal-45" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Diatermia Indiba corporal</h3><div class="meta">33 €</div><p class="desc">Trabajo corporal con Indiba.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/diatermia-indiba-corporal-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Lipoláser</h3><div class="meta">22 €</div><p class="desc">Sesión de lipoláser en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/lipolaser-22" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Maderoterapia corporal</h3><div class="meta">39 €</div><p class="desc">Modelado y tonificación natural.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/maderoterapia-corporal-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Peeling e hidratación corporal</h3><div class="meta">44 €</div><p class="desc">Renovación e hidratación profunda.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/peeling-e-hidratacion-corporal-44" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Presoterapia premium</h3><div class="meta">14 €</div><p class="desc">Drenaje linfático y alivio de piernas.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/presoterapia-premium-14" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Radiofrecuencia corporal</h3><div class="meta">33 €</div><p class="desc">Firmeza corporal en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/radiofrecuencia-corporal-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Reafirmación de senos</h3><div class="meta">33 €</div><p class="desc">Tratamiento reafirmante en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/reafirmacion-de-senos-33" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Saco sauna</h3><div class="meta">39 €</div><p class="desc">Termoterapia en cabina.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/saco-sauna-39" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Vacumterapia</h3><div class="meta">A consultar</div><p class="desc">Sesión de vacumterapia.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/vacumterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Vendas frías</h3><div class="meta">20 €</div><p class="desc">Crioterapia corporal.</p></div><a class="btn" href="https://cal.com/querete-ben-aecjba/tratamiento-corporal-vendas-frias-20" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
@@ -515,14 +555,21 @@
     <section class="cat-section sec-bonos" id="bonos">
       <div class="cat-head"><h2 class="cat-title">Bonos</h2><span class="cat-chip">Ahorro</span></div>
       <div class="grid">
-        <article class="card" data-price="consult"><div><h3>Bono cavitación + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-cavitacion-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="consult"><div><h3>Bono chica láser</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-chica-laser" target="_blank" rel="noopener noreferrer">Reservar</a></article>
-        <article class="card" data-price="consult"><div><h3>Bono chico láser</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-chico-laser" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono cavitación + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-cavitacion-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono chica láser</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-chica-laser" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono chico láser</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-chico-laser" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono diatermia facial + cuello</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-diatermia-facial-cuello" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono diatermia Indiba + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-diatermia-indiba-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono maderoterapia + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-maderoterapia-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono masaje reductor + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-masaje-reductor-innovative-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono saco sauna + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-saco-sauna-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono vacumterapia + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-vacumterapia-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
+        <article class="card"><div><h3>Bono vendas frías + presoterapia</h3><div class="meta">A consultar</div></div><a class="btn" href="https://cal.com/querete-ben-aecjba/bono-vendas-frias-presoterapia" target="_blank" rel="noopener noreferrer">Reservar</a></article>
       </div>
     </section>
 
     <div id="sin-resultados" class="empty-state" role="status" aria-live="polite">
-      <p>No hemos encontrado tratamientos que coincidan con tu búsqueda o filtro.</p>
+      <p>No hemos encontrado tratamientos que coincidan con tu búsqueda.</p>
       <button type="button" id="limpiar-busqueda">Mostrar todos los tratamientos</button>
     </div>
 
@@ -547,41 +594,16 @@
     const cards = [...document.querySelectorAll('.card')];
     const sections = [...document.querySelectorAll('.cat-section')];
     const navLinks = [...document.querySelectorAll('.nav-cats a')];
-    const filterPills = [...document.querySelectorAll('.filter-pill')];
-
-    let filtroActivo = 'all';
 
     const normalizar = (str) =>
       str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-    function cumpleFiltro(card) {
-      const priceAttr = card.dataset.price;
-      const minutesAttr = Number(card.dataset.minutes || 0);
-
-      switch (filtroActivo) {
-        case 'under-30':
-          return priceAttr !== 'consult' && Number(priceAttr) <= 30;
-        case '31-50':
-          return priceAttr !== 'consult' && Number(priceAttr) >= 31 && Number(priceAttr) <= 50;
-        case 'over-50':
-          return priceAttr !== 'consult' && Number(priceAttr) > 50;
-        case 'consult':
-          return priceAttr === 'consult';
-        case 'short-time':
-          return minutesAttr > 0 && minutesAttr <= 30;
-        default:
-          return true;
-      }
-    }
 
     function actualizarFiltro() {
       const q = normalizar(buscador.value.trim());
       let visibles = 0;
 
       cards.forEach((card) => {
-        const matchTexto = !q || normalizar(card.textContent).includes(q);
-        const matchPill = cumpleFiltro(card);
-        const match = matchTexto && matchPill;
+        const match = !q || normalizar(card.textContent).includes(q);
         card.style.display = match ? '' : 'none';
         if (match) visibles++;
       });
@@ -592,16 +614,19 @@
       });
 
       sinResultados.style.display = visibles === 0 ? 'block' : 'none';
-      contador.textContent = (q || filtroActivo !== 'all')
+      contador.textContent = q
         ? `${visibles} resultado${visibles === 1 ? '' : 's'}`
         : `${cards.length} opciones`;
-
-      marcarSeccionActiva();
     }
 
     function marcarSeccionActiva() {
-      const offset = 195;
-      let actual = sections.find((sec) => sec.style.display !== 'none')?.id;
+      if (window.scrollY < 260) {
+        navLinks.forEach((link) => link.classList.remove('is-active'));
+        return;
+      }
+
+      const offset = 165;
+      let actual = null;
 
       for (const sec of sections) {
         if (sec.style.display === 'none') continue;
@@ -610,22 +635,12 @@
       }
 
       navLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.getAttribute('href') === `#${actual}`);
+        link.classList.toggle('is-active', actual && link.getAttribute('href') === `#${actual}`);
       });
     }
 
-    filterPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        filtroActivo = pill.dataset.filter;
-        filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
-        actualizarFiltro();
-      });
-    });
-
     limpiarBtn.addEventListener('click', () => {
       buscador.value = '';
-      filtroActivo = 'all';
-      filterPills.forEach((p) => p.classList.toggle('is-active', p.dataset.filter === 'all'));
       actualizarFiltro();
       buscador.focus();
     });
